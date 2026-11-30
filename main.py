@@ -11,17 +11,23 @@ from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
 from pybricks.pupdevices import Motor
 from pybricks.robotics import DriveBase
 from pybricks.tools import wait, StopWatch
+# Imports all the modules from pybricks we thought we would need. 
+# This clears the terminal so it looks clean.
 
 hub = PrimeHub()
+# sets up the hub.
 
 ld = Motor(Port.F, positive_direction=Direction.COUNTERCLOCKWISE)
 rd = Motor(Port.E, positive_direction=Direction.CLOCKWISE)
+# Creates the left drive and right drive motors
 
 rbm = Motor(Port.C)
 lbm = Motor(Port.D)
+# Creates the right attachment motor and the left attachment motor
 
 AXLE_TRACK = 137
 WHEEL_DIAMETRE = 60
+# Sets the 
 
 class LebobletsBase(DriveBase):
     def _stop_with(self, then):
@@ -56,33 +62,6 @@ class LebobletsBase(DriveBase):
         self.drive(speed, 0)
         self._wait_until_stalled(speed_tolerance=tolerance, then=then)
 
-    def arc_until_stalled(self, radius: float, tolerance: int = 0, then=Stop.COAST):
-        straight_speed = self.settings()[0]
-        max_turn_rate = self.settings()[2]
-        turn_rate = straight_speed / radius * (180 / 3.14159265)
-        if abs(turn_rate) > max_turn_rate:
-            straight_speed = abs(max_turn_rate * radius * 3.14159265 / 180)
-            turn_rate = straight_speed / radius * (180 / 3.14159265)
-        self.drive(straight_speed, turn_rate)
-        self._wait_until_stalled(speed_tolerance=tolerance, then=then)
-
-    def turn_until_stalled(
-        self, turn_rate: int = None, tolerance: int = 0, then=Stop.COAST
-    ):
-        if turn_rate is None:
-            turn_rate = self.settings()[2]
-        self.drive(0, turn_rate)
-        wait(200)  
-        while True:
-            if ld.stalled() or rd.stalled():
-                break
-            if tolerance > 0:
-                state = self.state()
-                if abs(state[3]) <= tolerance:
-                    break
-            wait(10)
-        self._stop_with(then)
-
     def first_drive_callibrate(self, time):
         time = time
         speed = 400
@@ -113,23 +92,9 @@ def reset_robot():
 
 storage_offset = 0
 
-def load_saved_mission_index():
-    try:
-        data = hub.system.storage(storage_offset, read=1)
-        if len(data) == 1:
-            return data[0] % len(missions)
-    except Exception:
-        pass
-    return 0
-
-def save_mission_index(index):
-    try:
-        hub.system.storage(storage_offset, write=bytes([index]))
-    except Exception:
-        pass
-
 def mission_selector():
-    mission_index = 5
+    mission_index = 6
+    print("\n")
 
     print(f"\n[Selected Mission {mission_index + 1}]: {missions[mission_index]['desc']}")
 
@@ -153,7 +118,6 @@ def mission_selector():
             while hub.buttons.pressed():
                 wait(20)
             next_index = (mission_index + 1) % len(missions)
-            save_mission_index(next_index)
             hub.light.on(Color.GREEN)
             timer = StopWatch()
             try:
@@ -274,93 +238,43 @@ def mission_6():
     wait(500)
     drive_base.straight(90)
     drive_base.turn(20)
-    drive_base.straight(475)
+    drive_base.straight(485)
     drive_base.turn(-20)
-    rbm.run_angle(500,-80)
-    drive_base.straight(185)
-    
-    rbm.run_angle(700,150)
+    rbm.run_angle(500, -40)
+    drive_base.straight(172)
+    rbm.run_angle(500, 100)
+    wait(1000)
+    rbm.run_angle(200, -50)
+    wait(500)
+    rbm.run_angle(1000, 90)
+    drive_base.straight(-200)
+    rbm.run_angle(500, -90)
+    """drive_base.turn(60)
+    drive_base.straight(320)
+    drive_base.turn(-60)
+    wait(500)
     drive_base.settings(
         straight_speed=100,
-        straight_acceleration=1000,
+        straight_acceleration=100,
         turn_rate=400,
         turn_acceleration=500
     )
-    drive_base.straight(80)
-    rbm.run_angle(500,-95)
-    drive_base.straight(-20)
-    rbm.run_angle(500,-95)
-    drive_base.straight(-30)
-    rbm.run_angle(500,350)
-    drive_base.settings(
-        straight_speed=300,
-        straight_acceleration=1000,
-        turn_rate=400,
-        turn_acceleration=500
-    )
-    drive_base.straight(150)
-    drive_base.turn(-20)
-    rbm.run_angle(500,-30)
-
-
-
-    drive_base.settings(
-        straight_speed=1000,
-        straight_acceleration=1000,
-        turn_rate=400,
-        turn_acceleration=500
-    )
-    drive_base.straight(-200)
-    # rbm.run_angle(400,50)
-
-
-
-    # rbm.run_angle(300, 40)
-    # rbm.run_target(500, 0)
-    # drive_base.straight(200)
-    # drive_base.turn(45)
-    # drive_base.straight(640)
-    # drive_base.turn(-45)
-    # drive_base.straight(-60)
-    # rbm.run_angle(500, 30)
-    # drive_base.settings(
-    #     straight_speed=200,
-    #     straight_acceleration=1000,
-    #     turn_rate=400,
-    #     turn_acceleration=500
-    # )
-    # drive_base.straight(100)
-    # drive_base.settings(
-    #     straight_speed=1000,
-    #     straight_acceleration=1000,
-    #     turn_rate=400,
-    #     turn_acceleration=500
-    # )
-    # drive_base.straight(100)
-    # drive_base.settings(
-    #     straight_speed=200,
-    #     straight_acceleration=1000,
-    #     turn_rate=400,
-    #     turn_acceleration=500
-    # )
-    # drive_base.straight(-200)
+    drive_base.straight(170)
+    wait(1000)
+    drive_base.straight(-170)"""
 
 @mission("The Tree temporaAry mission,")
 def mission_7():
     wait(500)
-    drive_base.straight(90)
-    drive_base.turn(40)
-    drive_base.straight(740)
-    drive_base.turn(-40)
-    drive_base.settings(
-        straight_speed=300,
-        straight_acceleration=1000,
-        turn_rate=400,
-        turn_acceleration=500
-    )
-    drive_base.straight(150)
-    drive_base.straight(-150)
-
+    rbm.run_angle(500, -40)
+    drive_base.straight(172)
+    rbm.run_angle(500, 100)
+    wait(1000)
+    rbm.run_angle(200, -50)
+    wait(500)
+    rbm.run_angle(1000, 90)
+    drive_base.straight(-200)
+    rbm.run_angle(500, -90)
 
 def main():
     lbm.reset_angle(0)
