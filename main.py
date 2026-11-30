@@ -1,4 +1,4 @@
-# Run this before running the program.
+# SETUP
 
 # run " echo $SHELL "
 # if output is " /bin/zsh ", " run nano ~/.zshrc "
@@ -19,11 +19,16 @@
 
 # Setup should be complete now. 
 # You may need to install some vs-code extensions
+# These only need to be ran once.
+
+# TO RUN PROGRA<
 
 # runfll - it is an alias to open the virtual environment
 # startfll - it is an alias to run the program.
 # turn the robot on and press bluetooth button before starting
 # Use side buttons to select a mission and central one to run
+
+# GIT STUFF
 
 # Once you commit, type " git push -u origin main " into the terminal to publish.
 # you can run " git fetch --all "
