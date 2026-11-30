@@ -21,7 +21,7 @@
 # You may need to install some vs-code extensions
 # These only need to be ran once.
 
-# TO RUN PROGRA<
+# TO RUN PROGRAM
 
 # runfll - it is an alias to open the virtual environment
 # startfll - it is an alias to run the program.
