@@ -1,4 +1,25 @@
-#Run this before running the program.
+# Run this before running the program.
+
+# run " echo $SHELL "
+# if output is " /bin/zsh ", " run nano ~/.zshrc "
+# if output is " /bin/bash ", run " nano ~/.bashrc "
+# Inside this file, you want to add these two lines:
+# alias runfll='type deactivate >/dev/null 2>&1 && deactivate; source "  REPLACE THIS WITH THE PATH TO YOUR VIRTUAL ENVIRONMENT WHICH CONTAINS PYBRICKSDEV, ETC  "'
+# alias startfll='pybricksdev run ble main.py'
+# press control O, then enter, then control X.
+# then run source " the same file you used in nano, just replace nano with source "
+# now the alias should work
+
+# to set up a virtual environment, open your folder in the terminal
+# run " python -m venv venv "
+# run " source venv/bin/activate "
+# now install what you want, I would recomend using pip for this
+# then run " echo "$VIRTUAL_ENV/bin/activate" "
+# this is the path to your virtual environment I was talking about earlier
+
+# Setup should be complete now. 
+# You may need to install some vs-code extensions
+
 #runfll - it is an alias to open the virtual environment
 #startfll - it is an alias to run the program.
 #turn the robot on and press bluetooth button before starting
@@ -27,9 +48,11 @@ lbm = Motor(Port.D)
 
 AXLE_TRACK = 137
 WHEEL_DIAMETRE = 60
-# Sets the 
+# Sets the axel length and the wheel diamtres.
+# Caps means constants, and these values should not be changed.
 
 class LebobletsBase(DriveBase):
+    
     def _stop_with(self, then):
         self.stop()
         if then == Stop.HOLD:
