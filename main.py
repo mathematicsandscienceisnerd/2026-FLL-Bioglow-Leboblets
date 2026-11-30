@@ -20,12 +20,15 @@
 # Setup should be complete now. 
 # You may need to install some vs-code extensions
 
-#runfll - it is an alias to open the virtual environment
-#startfll - it is an alias to run the program.
-#turn the robot on and press bluetooth button before starting
-#Use side buttons to select a mission and central one to run
+# runfll - it is an alias to open the virtual environment
+# startfll - it is an alias to run the program.
+# turn the robot on and press bluetooth button before starting
+# Use side buttons to select a mission and central one to run
 
-#Once you commit, type " git push -u origin main " into the terminal to publish.
+# Once you commit, type " git push -u origin main " into the terminal to publish.
+# you can run " git fetch --all "
+# and then " git reset --hard origin/main "
+# This gets whats currently on the github, and puts it in your folder.
 
 from pybricks.hubs import PrimeHub
 from pybricks.parameters import Button, Color, Direction, Port, Side, Stop
