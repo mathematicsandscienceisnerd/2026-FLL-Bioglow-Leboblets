@@ -173,8 +173,143 @@ def mission_2():
     wait(500)
     drive_base.straight(-400)
 
-@mission("Blue side.")
+@mission("Root")
 def mission_3():
+    drive_base.straight(300)
+    rbm.run_angle(500,-245)
+    drive_base.straight(410)
+    wait(500)
+    rbm.run_angle(500,30)
+    wait(500)
+    rbm.run_angle(500,215)
+    drive_base.straight(-725)
+
+@mission("Tree+Vine")
+def mission_4():
+    rbm.run_angle(200, 140)
+    drive_base.straight(160)
+    drive_base.turn(45)
+    drive_base.straight(645)
+    drive_base.turn(-45)
+    wait(500)
+    drive_base.straight(-25)
+    rbm.run_angle(200, -140)
+    drive_base.straight(95)
+    rbm.run_angle(100,165)
+    drive_base.straight(-60)
+    rbm.run_angle(200, -165)
+    drive_base.straight(140)
+    wait(1000)
+    drive_base.straight(-15)
+    drive_base.straight(30)
+    drive_base.straight(-30)
+    drive_base.straight(15)
+    drive_base.settings(
+        straight_speed=100,
+        straight_acceleration=100,
+        turn_rate=50,
+        turn_acceleration=500
+    )
+    # rbm.run_angle(200, 130)
+    drive_base.straight(-60)
+    # drive_base.turn(25)
+    # # rbm.run_angle(200, -70)
+    # drive_base.straight(-15)
+    # drive_base.straight(-100)
+    # wait(500)
+    # # drive_base.turn(5)
+    # # rbm.run_angle(500, -230)
+    # drive_base.turn(-5)
+    # drive_base.turn(-3)
+    # drive_base.straight(130)
+    # # rbm.run_angle(500, 50)
+    # drive_base.turn(20)
+    # drive_base.straight(-60)
+    # # rbm.run_angle(500, -70)
+    # drive_base.straight(-60)
+    drive_base.settings(
+        straight_speed=1000,
+        straight_acceleration=1000,
+        turn_rate=400,
+        turn_acceleration=500
+    )
+    drive_base.straight(-100)
+    drive_base.turn(42)
+    drive_base.straight(-740)
+
+@mission("Seed+Rock")
+def mission_5():
+    wait(500)
+    drive_base.straight(370)
+    drive_base.straight(-370)
+    rbm.run_angle(250,-200)
+    drive_base.straight(100)
+    drive_base.turn(50)
+    drive_base.straight(410)
+    rbm.run_angle(100,130)
+    # rbm.hold()
+    # drive_base.straight(285)
+    drive_base.settings(
+        straight_speed=200,
+        straight_acceleration=1000,
+        turn_rate=400,
+        turn_acceleration=500
+    )
+    drive_base.straight(-200)
+    drive_base.settings(
+        straight_speed=1000,
+        straight_acceleration=1000,
+        turn_rate=400,
+        turn_acceleration=500
+    )
+    rbm.run_angle(250,-70)
+    drive_base.straight(-210)
+    drive_base.turn(-50)
+    drive_base.straight(-100)
+    rbm.run_angle(250,200)
+
+@mission("Drone+Animal")
+def mission_6():
+    wait(500)
+    drive_base.straight(285)
+    drive_base.settings(
+        straight_speed=100,
+        straight_acceleration=1000,
+        turn_rate=400,
+        turn_acceleration=500
+    )
+    drive_base.straight(30)
+    drive_base.settings(
+        straight_speed=1000,
+        straight_acceleration=1000,
+        turn_rate=400,
+        turn_acceleration=500
+    )
+    drive_base.straight(425)
+    drive_base.straight(-55)
+    drive_base.turn(-45)
+    drive_base.turn(45)
+    drive_base.settings(
+        straight_speed=1000,
+        straight_acceleration=1000,
+        turn_rate=400,
+        turn_acceleration=500
+    )
+    drive_base.straight(-320)
+    drive_base.turn(-45)
+    drive_base.straight(340)
+    drive_base.turn(20)
+    drive_base.straight(175)
+    drive_base.turn(25)
+    drive_base.straight(80)
+    lbm.run_angle(190,180)
+    lbm.run_angle(400,-180)
+    drive_base.straight(325)
+    drive_base.turn(25)
+    drive_base.straight(550)
+
+@mission("Blue side.")
+def mission_7():
     global drive_base
     lbm.run_angle(500, 90)
     lbm.run_target(500, 0)
@@ -216,156 +351,6 @@ def mission_3():
     drive_base.straight(-600)
     drive_base.turn(45)
     drive_base.straight_until_stalled(-1000)
-
-@mission("Seed+Rock")
-def mission_4():
-    wait(500)
-    drive_base.straight(370)
-    drive_base.straight(-370)
-    rbm.run_angle(250,-200)
-    drive_base.straight(100)
-    drive_base.turn(50)
-    drive_base.straight(410)
-    rbm.run_angle(100,130)
-    # rbm.hold()
-    # drive_base.straight(285)
-    drive_base.settings(
-        straight_speed=200,
-        straight_acceleration=1000,
-        turn_rate=400,
-        turn_acceleration=500
-    )
-    drive_base.straight(-200)
-    drive_base.settings(
-        straight_speed=1000,
-        straight_acceleration=1000,
-        turn_rate=400,
-        turn_acceleration=500
-    )
-    rbm.run_angle(250,-70)
-    drive_base.straight(-210)
-    drive_base.turn(-50)
-    drive_base.straight(-100)
-    rbm.run_angle(250,200)
-
-@mission("Drone Mission+Animal Drop")
-def mission_5():
-    wait(500)
-    drive_base.straight(285)
-    drive_base.settings(
-        straight_speed=100,
-        straight_acceleration=1000,
-        turn_rate=400,
-        turn_acceleration=500
-    )
-    drive_base.straight(30)
-    drive_base.settings(
-        straight_speed=1000,
-        straight_acceleration=1000,
-        turn_rate=400,
-        turn_acceleration=500
-    )
-    drive_base.straight(425)
-    drive_base.straight(-55)
-    drive_base.turn(-45)
-    drive_base.turn(45)
-    drive_base.settings(
-        straight_speed=1000,
-        straight_acceleration=1000,
-        turn_rate=400,
-        turn_acceleration=500
-    )
-    drive_base.straight(-320)
-    drive_base.turn(-45)
-    drive_base.straight(340)
-    drive_base.turn(20)
-    drive_base.straight(175)
-    drive_base.turn(25)
-    drive_base.straight(80)
-    lbm.run_angle(190,180)
-    lbm.run_angle(400,-180)
-    drive_base.straight(325)
-    drive_base.turn(25)
-    drive_base.straight(550)
-
-@mission("Tree + Vine")
-def mission_6():
-    wait(500)
-    drive_base.straight(90)
-    drive_base.turn(20)
-    drive_base.straight(485)
-    drive_base.turn(-20)
-    rbm.run_angle(500, -40)
-    drive_base.straight(172)
-    rbm.run_angle(500, 100)
-    wait(1000)
-    rbm.run_angle(200, -50)
-    wait(500)
-    rbm.run_angle(1000, 90)
-    drive_base.straight(-200)
-    rbm.run_angle(500, -90)
-    """drive_base.turn(60)
-    drive_base.straight(320)
-    drive_base.turn(-60)
-    wait(500)
-    drive_base.settings(
-        straight_speed=100,
-        straight_acceleration=100,
-        turn_rate=400,
-        turn_acceleration=500
-    )
-    drive_base.straight(170)
-    wait(1000)
-    drive_base.straight(-170)"""
-
-@mission("The Tree temporaAry mission,")
-def mission_7():
-    rbm.run_angle(200, 100)
-    rbm.run_angle(200, -100)
-    drive_base.straight(170)
-    drive_base.turn(45)
-    drive_base.straight(640)
-    drive_base.turn(-45)
-    wait(500)
-    drive_base.straight(-30)
-    drive_base.straight(195)
-    wait(1000)
-    drive_base.straight(-15)
-    drive_base.straight(30)
-    drive_base.straight(-30)
-    drive_base.straight(15)
-    drive_base.settings(
-        straight_speed=100,
-        straight_acceleration=100,
-        turn_rate=400,
-        turn_acceleration=500
-    )
-    rbm.run_angle(200, 110)
-    drive_base.straight(-60)
-    drive_base.turn(25)
-    drive_base.straight(-100)
-    wait(500)
-    # drive_base.turn(5)
-    # # rbm.run_angle(500, -230)
-    # drive_base.turn(-5)
-    # drive_base.turn(-3)
-    # drive_base.straight(130)
-    # # rbm.run_angle(500, 50)
-    # drive_base.turn(20)
-    # drive_base.straight(-60)
-    # # rbm.run_angle(500, -70)
-    # drive_base.straight(-60)
-    drive_base.settings(
-        straight_speed=1000,
-        straight_acceleration=1000,
-        turn_rate=400,
-        turn_acceleration=500
-    )
-    drive_base.turn(45)
-    drive_base.straight(-400)
-    drive_base.turn(-45)
-    drive_base.straight_until_stalled(-1000)
-    rbm.run_angle(200, -80)
 
 def main():
     lbm.reset_angle(0)
