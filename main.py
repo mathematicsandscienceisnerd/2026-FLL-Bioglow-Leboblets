@@ -320,9 +320,11 @@ def mission_6():
 
 @mission("The Tree temporaAry mission,")
 def mission_7():
-    drive_base.straight(150)
+    rbm.run_angle(200, 100)
+    rbm.run_angle(200, -100)
+    drive_base.straight(170)
     drive_base.turn(45)
-    drive_base.straight(660)
+    drive_base.straight(640)
     drive_base.turn(-45)
     wait(500)
     drive_base.straight(-30)
@@ -338,29 +340,32 @@ def mission_7():
         turn_rate=400,
         turn_acceleration=500
     )
+    rbm.run_angle(200, 110)
+    drive_base.straight(-60)
+    drive_base.turn(25)
     drive_base.straight(-100)
     wait(500)
     # drive_base.turn(5)
     # # rbm.run_angle(500, -230)
     # drive_base.turn(-5)
-    drive_base.settings(
-        straight_speed=1000,
-        straight_acceleration=1000,
-        turn_rate=400,
-        turn_acceleration=500
-    )
     # drive_base.turn(-3)
-    # # rbm.run_angle(500, 25)
     # drive_base.straight(130)
     # # rbm.run_angle(500, 50)
     # drive_base.turn(20)
     # drive_base.straight(-60)
     # # rbm.run_angle(500, -70)
     # drive_base.straight(-60)
+    drive_base.settings(
+        straight_speed=1000,
+        straight_acceleration=1000,
+        turn_rate=400,
+        turn_acceleration=500
+    )
     drive_base.turn(45)
     drive_base.straight(-400)
     drive_base.turn(-45)
     drive_base.straight_until_stalled(-1000)
+    rbm.run_angle(200, -80)
 
 def main():
     lbm.reset_angle(0)
