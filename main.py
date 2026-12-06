@@ -349,26 +349,49 @@ def mission_5():
 
 @mission("Does support tie.")
 def mission_6():
-    wait(500)
-    rbm.run_angle(500, -70)
-    drive_base.straight(393)
-    rbm.run_angle(100, 20)
+    drive_base.straight(100)
+    rbm.run_angle(100,-95)
+    drive_base.straight(290)
     drive_base.settings(
         straight_speed=100,
         straight_acceleration=1000,
         turn_rate=400,
         turn_acceleration=500
     )
-    drive_base.straight(-215)
+    rbm.run_angle(100,45)
+    drive_base.straight(-80)
+    # rbm.run_angle(50,-40)
+    drive_base.straight(-80)
+    rbm.run_angle(50,-40)
     drive_base.settings(
         straight_speed=1000,
         straight_acceleration=1000,
         turn_rate=400,
         turn_acceleration=500
     )
-    rbm.run_angle(100, -30)
-    drive_base.straight(-175)
-    rbm.run_angle(500, 90)
+    drive_base.straight(-150)
+    rbm.run_angle(100,90
+    # wait(500)
+    # rbm.run_angle(100, -95)
+    # drive_base.straight(390)
+    # rbm.run_angle(100, 65)
+    # drive_base.settings(
+    #     straight_speed=100,
+    #     straight_acceleration=1000,
+    #     turn_rate=400,
+    #     turn_acceleration=500
+    # )
+    # drive_base.straight(-165)
+    # drive_base.settings(
+    #     straight_speed=1000,
+    #     straight_acceleration=1000,
+    #     turn_rate=400,
+    #     turn_acceleration=500
+    # )
+    # rbm.run_angle(50, -80)
+    # wait(500)
+    # drive_base.straight(-195)
+    # rbm.run_angle(100, 100)
 
 @mission("Drops of the seeds.")
 def mission_7():
