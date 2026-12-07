@@ -63,6 +63,8 @@ def my_mission():
 4. **Seed + Rock**
 5. **Drone Mission + Animal Drop**
 6. **Tree + Vine**
+7. **Root + Katydid**
+8. **Drops of seeds**
 
 The main copy file contains an earlier blue-side and mission set and is useful for comparing earlier robot paths.
 
