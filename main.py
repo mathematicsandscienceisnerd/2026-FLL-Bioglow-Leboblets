@@ -93,14 +93,6 @@ class LebobletsBase(DriveBase):
         self.drive(speed, 0)
         self._wait_until_stalled(speed_tolerance=tolerance, then=then)
 
-    def first_drive_callibrate(self, time):
-        time = time
-        speed = 400
-        calibrate_value = 7
-        self.drive(speed,calibrate_value)
-        wait(time)
-        self._stop_with(then="")
-
 drive_base = LebobletsBase(ld, rd, wheel_diameter=WHEEL_DIAMETRE, axle_track=AXLE_TRACK)
 drive_base.use_gyro(True)
 
@@ -165,17 +157,16 @@ def mission_selector():
 
 @mission("Root")
 def mission_1():
-    drive_base.straight(285)
+    drive_base.straight(280)
     rbm.run_angle(500,-245)
-    drive_base.straight(430)
+    drive_base.straight(470)
     wait(500)
-    rbm.run_angle(500,30)
-    wait(500)
-    rbm.run_angle(500,215)
+    rbm.run_angle(200,45)
+    rbm.run_angle(1000,200)
     drive_base.straight(-50)
     rbm.run_angle(500, -150)
     drive_base.turn(-40)
-    drive_base.straight(20)
+    drive_base.straight(50)
     drive_base.turn(40)
     rbm.run_angle(500, 150)
     drive_base.straight(-690)
@@ -350,27 +341,31 @@ def mission_5():
 @mission("Does support tie.")
 def mission_6():
     drive_base.straight(100)
-    rbm.run_angle(100,-95)
-    drive_base.straight(290)
+    rbm.run_angle(100,-65)
+    drive_base.straight(385)
+    rbm.run_angle(250,65)
     drive_base.settings(
         straight_speed=100,
         straight_acceleration=1000,
         turn_rate=400,
         turn_acceleration=500
     )
-    rbm.run_angle(100,45)
-    drive_base.straight(-80)
-    # rbm.run_angle(50,-40)
-    drive_base.straight(-80)
-    rbm.run_angle(50,-40)
+    # rbm.run_angle(100,45)
+    drive_base.straight(-175)
+    rbm.run_angle(250,-80)
     drive_base.settings(
         straight_speed=1000,
         straight_acceleration=1000,
         turn_rate=400,
         turn_acceleration=500
     )
-    drive_base.straight(-150)
-    rbm.run_angle(100,90
+    drive_base.straight(-320)
+    rbm.run_angle(250,80)
+    # # rbm.run_angle(50,-40)
+    # drive_base.straight(-80)
+    # rbm.run_angle(50,-40)
+    # drive_base.straight(-150)
+    # rbm.run_angle(100,90)
     # wait(500)
     # rbm.run_angle(100, -95)
     # drive_base.straight(390)
@@ -401,6 +396,13 @@ def mission_7():
     wait(500)
     drive_base.straight(-290)
     rbm.run_angle(500, 120)
+
+@mission("Test")
+def mission_8():
+    drive_base.straight(100)
+    lbm.run_angle(500,360)
+    rbm.run_angle(500,360)
+    drive_base.straight(-100)
 
 def main():
     lbm.reset_angle(0)
