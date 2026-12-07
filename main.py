@@ -166,6 +166,7 @@ def mission_1():
     drive_base.straight(-50)
     rbm.run_angle(500, -150)
     drive_base.turn(-40)
+    rbm.run_angle(500, -100)
     drive_base.straight(50)
     drive_base.turn(40)
     rbm.run_angle(500, 150)
@@ -392,10 +393,10 @@ def mission_6():
 def mission_7():
     wait(500)
     drive_base.straight(290)
-    rbm.run_angle(500, -90)
+    rbm.run_angle(500, -200)
     wait(500)
     drive_base.straight(-290)
-    rbm.run_angle(500, 120)
+    rbm.run_angle(500, 200)
 
 @mission("Test")
 def mission_8():
