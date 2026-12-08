@@ -401,30 +401,32 @@ def mission_7():
 
 @mission("Elder and Window seed")
 def mission_8():
-    rbm.run_angle(100,-50)
+    rbm.run_angle(80,-60)
+    drive_base.straight(425)
     drive_base.settings(
-        straight_speed=400,
+        straight_speed=100,
         straight_acceleration=1000,
         turn_rate=400,
         turn_acceleration=500
     )
-    drive_base.straight(450)
+    drive_base.straight(60)
     drive_base.settings(
         straight_speed=1000,
         straight_acceleration=1000,
         turn_rate=400,
         turn_acceleration=500
     )
-    rbm.run_angle(150,80)
+    rbm.run_angle(80,60)
     drive_base.straight(-450)
-    rbm.run_angle(100,-30)
+    wait(1000)
+    rbm.run_angle(80,-30)
     drive_base.straight(30)
     drive_base.turn(-48)
     drive_base.straight(300)
-    rbm.run_angle(150,80)
-    rbm.run_angle(150,-80)
+    rbm.run_angle(50,45)
     drive_base.turn(-15)
-    drive_base.straight(-450)
+    drive_base.straight(-400)
+    rbm.run_angle(80,-15)
     # lbm.run_angle(500,360)
     # rbm.run_angle(500,360)
     # drive_base.straight(-100)
