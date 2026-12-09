@@ -113,8 +113,6 @@ def reset_robot():
     drive_base.reset()
     hub.imu.reset_heading(0)
 
-storage_offset = 0
-
 def mission_selector():
     mission_index = 0
     print("\n")
@@ -157,20 +155,23 @@ def mission_selector():
 
 @mission("Root")
 def mission_1():
-    drive_base.straight(280)
+    drive_base.straight(250)
     rbm.run_angle(500,-245)
     drive_base.straight(470)
-    rbm.run_angle(200,45)
-    wait(500)
-    rbm.run_angle(1000,200)
-    drive_base.straight(-110)
-    rbm.run_angle(500, -185)
-    drive_base.turn(-45)
-    drive_base.straight(65)
-    rbm.run_angle(500, 185)
-    drive_base.straight(-75)
-    drive_base.turn(45)
-    drive_base.straight(-690)
+    rbm.run_angle(300,50)
+    rbm.run_angle(300,-50)
+    rbm.run_angle(1000,215)
+    drive_base.straight(50)
+    # rbm.run_angle(500, -155)
+    # drive_base.turn(-45)
+    # drive_base.straight(75)
+    # rbm.run_angle(500, 185)
+    # drive_base.straight(-85)
+    # drive_base.turn(45)
+    rbm.run_angle(100,30)
+    lbm.run_angle(100,180)
+    lbm.run_angle(100,-180)
+    drive_base.straight(-680)
 
 @mission("Tree+Vine")
 def mission_2():
@@ -186,8 +187,8 @@ def mission_2():
     rbm.run_angle(100,165)
     drive_base.straight(-45)
     rbm.run_angle(200, -145)
-    drive_base.straight(180)
-    wait(1000)
+    drive_base.straight(145)
+    wait(500)
     drive_base.straight(-15)
     drive_base.straight(30)
     drive_base.straight(-30)
@@ -289,8 +290,8 @@ def mission_4():
     drive_base.straight(175)
     drive_base.turn(25)
     drive_base.straight(80)
-    lbm.run_angle(190,180)
-    lbm.run_angle(400,-180)
+    lbm.run_angle(190,200)
+    lbm.run_angle(400,-200)
     drive_base.straight(325)
     drive_base.turn(25)
     drive_base.straight(550)
@@ -453,7 +454,7 @@ def main():
     reset_robot()
     drive_base.settings(
         straight_speed=1000,
-        straight_acceleration=500,
+        straight_acceleration=1000,
         turn_rate=400,
         turn_acceleration=500
     )
