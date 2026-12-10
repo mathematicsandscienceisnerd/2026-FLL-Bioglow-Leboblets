@@ -228,12 +228,12 @@ def mission_4():
     drive_base.straight(160)
     drive_base.turn(45)
     drive_base.straight(645)
-    drive_base.turn(-46.5)
+    drive_base.turn(-45.5)
     wait(500)
     drive_base.straight(-25)
-    rbm.run_angle(200, -185)
+    rbm.run_angle(200, -180)
     drive_base.straight(95)
-    rbm.run_angle(100,185)
+    rbm.run_angle(100,180)
     drive_base.straight(-45)
     rbm.run_angle(200, -145)
     drive_base.straight(145)
@@ -248,30 +248,14 @@ def mission_4():
         turn_rate=50,
         turn_acceleration=500
     )
-    # rbm.run_angle(200, 130)
     drive_base.straight(-60)
-    # drive_base.turn(25)
-    # # rbm.run_angle(200, -70)
-    # drive_base.straight(-15)
-    # drive_base.straight(-100)
-    # wait(500)
-    # # drive_base.turn(5)
-    # # rbm.run_angle(500, -230)
-    # drive_base.turn(-5)
-    # drive_base.turn(-3)
-    # drive_base.straight(130)
-    # # rbm.run_angle(500, 50)
-    # drive_base.turn(20)
-    # drive_base.straight(-60)
-    # # rbm.run_angle(500, -70)
-    # drive_base.straight(-60)
     drive_base.settings(
         straight_speed=1000,
         straight_acceleration=1000,
         turn_rate=400,
         turn_acceleration=500
     )
-    drive_base.straight(-100)
+    drive_base.straight(-120)
     drive_base.turn(42)
     drive_base.straight(-740)
 
@@ -284,7 +268,7 @@ def mission_5():
     drive_base.straight(100)
     drive_base.turn(50)
     drive_base.straight(410)
-    rbm.run_angle(200,130)
+    rbm.run_angle(200,100)
     # rbm.hold()
     # drive_base.straight(285)
     drive_base.settings(
@@ -301,9 +285,9 @@ def mission_5():
         turn_acceleration=500
     )
     drive_base.straight(90)
-    rbm.run_angle(250,-70)
+    rbm.run_angle(250,-100)
     drive_base.straight(-300)
-    rbm.run_angle(250,140)
+    rbm.run_angle(250,200)
 
 @mission("Drone+Animal")
 def mission_6():
