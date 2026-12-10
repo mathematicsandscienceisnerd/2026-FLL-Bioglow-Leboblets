@@ -120,7 +120,7 @@ def mission_selector():
     print(f"\n[Selected Mission {mission_index + 1}]: {missions[mission_index]['desc']}")
 
     while True:
-        hub.display.char(str(mission_index + 1))
+        hub.display.char(str(mission_index))
         pressed = hub.buttons.pressed()
 
         if Button.LEFT in pressed:
@@ -156,28 +156,84 @@ def mission_selector():
 @mission("Root")
 def mission_1():
     drive_base.straight(250)
+    # rbm.run_angle(400,-65)
     wait(500)
-    drive_base.straight(565)
-    rbm.run_angle(800,-720)
-    wait(1000)
+    drive_base.straight(570)
+    lbm.run_angle(50,190)
+    lbm.run_angle(400,-190)
+    # drive_base.settings(
+    #     straight_speed=100,
+    #     straight_acceleration=1000,
+    #     turn_rate=50,
+    #     turn_acceleration=500
+    # )
+    # rbm.run_angle(50, 20)
+    # drive_base.straight(-20)
+    # rbm.run_angle(50,80)
+    # drive_base.straight(60)
+    # rbm.run_angle(50, -40)
+    # drive_base.straight(-80)
+    # rbm.run_angle(50,-110)
+    # drive_base.straight(20)
+    # rbm.run_angle(50,85)
+    # drive_base.settings(
+    #     straight_speed=1000,
+    #     straight_acceleration=1000,
+    #     turn_rate=400,
+    #     turn_acceleration=500
+    # )
+    drive_base.straight(-800)
+    """
+    rbm.run_angle(800,170)"""
+
+@mission("Kaytidid 1")
+def mission_2():
+    drive_base.straight(250)
+    rbm.run_angle(300,-30)
+    drive_base.straight(440)
+    drive_base.turn(-45)
     drive_base.straight(100)
-    lbm.run_angle(100,186)
-    lbm.run_angle(100,-186)
-    drive_base.straight(-680)
-    rbm.run_angle(800,720)
+    rbm.run_angle(300,80)
+    drive_base.straight(-100)
+    rbm.run_angle(300,-80)
+    drive_base.turn(-6.5)
+    drive_base.straight(100)
+    rbm.run_angle(300,80)
+    drive_base.straight(-100)
+    drive_base.turn(51.5)
+    drive_base.straight(-700)
+    rbm.run_angle(300,-50)
+
+@mission("Kaytidid 2")
+def mission_3():
+    drive_base.straight(250)
+    rbm.run_angle(300,-30)
+    drive_base.straight(440)
+    drive_base.turn(-50.5)
+    drive_base.straight(100)
+    rbm.run_angle(300,80)
+    drive_base.straight(-100)
+    rbm.run_angle(300,-80)
+    drive_base.turn(-6.5)
+    drive_base.straight(100)
+    rbm.run_angle(300,80)
+    drive_base.straight(-100)
+    drive_base.turn(60)
+    drive_base.straight(-700)
+    rbm.run_angle(300,-50)
 
 @mission("Tree+Vine")
-def mission_2():
-    rbm.run_angle(200, 140)
+def mission_4():
+    rbm.run_angle(200, 145)
     drive_base.straight(160)
     drive_base.turn(45)
     drive_base.straight(645)
-    drive_base.turn(-45)
+    drive_base.turn(-46.5)
     wait(500)
     drive_base.straight(-25)
-    rbm.run_angle(200, -145)
+    rbm.run_angle(200, -185)
     drive_base.straight(95)
-    rbm.run_angle(100,165)
+    rbm.run_angle(100,185)
     drive_base.straight(-45)
     rbm.run_angle(200, -145)
     drive_base.straight(145)
@@ -220,7 +276,7 @@ def mission_2():
     drive_base.straight(-740)
 
 @mission("Seed+Rock")
-def mission_3():
+def mission_5():
     wait(500)
     drive_base.straight(380)
     drive_base.straight(-380)
@@ -250,7 +306,7 @@ def mission_3():
     rbm.run_angle(250,140)
 
 @mission("Drone+Animal")
-def mission_4():
+def mission_6():
     wait(500)
     drive_base.straight(285)
     drive_base.settings(
@@ -290,7 +346,7 @@ def mission_4():
     drive_base.straight(550)
 
 @mission("Blue side.")
-def mission_5():
+def mission_7():
     # global drive_base
     # lbm.run_angle(500, 90)
     # lbm.run_target(500, 0)
@@ -334,7 +390,7 @@ def mission_5():
     drive_base.straight_until_stalled(-1000)
 
 @mission("Does support tie.")
-def mission_6():
+def mission_8():
     drive_base.straight(100)
     rbm.run_angle(100,-65)
     drive_base.straight(385)
@@ -384,7 +440,7 @@ def mission_6():
     # rbm.run_angle(100, 100)
 
 @mission("Drops of the seeds.")
-def mission_7():
+def mission_9():
     wait(500)
     drive_base.straight(290)
     rbm.run_angle(500, -200)
@@ -394,7 +450,7 @@ def mission_7():
     wait(1000)
 
 @mission("Elder and Window seed")
-def mission_8():
+def mission_10():
     rbm.run_angle(80,-60)
     drive_base.straight(425)
     drive_base.settings(
@@ -424,13 +480,6 @@ def mission_8():
     # lbm.run_angle(500,360)
     # rbm.run_angle(500,360)
     # drive_base.straight(-100)
-
-@mission("Test")
-def mission_9():
-    drive_base.straight(100)
-    lbm.run_angle(500,360)
-    rbm.run_angle(500,360)
-    drive_base.straight(-100)
 
 def main():
     lbm.reset_angle(0)
